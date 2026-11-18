@@ -61,6 +61,8 @@
             txtDescriptionAccessories = new TextBox();
             txtQtyAccessories = new TextBox();
             txtCodeAccessories = new TextBox();
+            chbUnifyItemsValijas = new CheckBox();
+            chbUnifyItemsAccesories = new CheckBox();
             SuspendLayout();
 
             // --- ENCABEZADOS DE SECCIÓN ---
@@ -136,6 +138,13 @@
             txtDueDateReceipt.Location = new Point(190, 208);
             txtDueDateReceipt.Name = "txtDueDateReceipt";
             txtDueDateReceipt.Size = new Size(200, 25);
+
+            // Unificar ítems del Anexo
+            chbUnifyItemsValijas.AutoSize = true;
+            chbUnifyItemsValijas.Font = new Font("Segoe UI", 10F);
+            chbUnifyItemsValijas.Location = new Point(40, 242);
+            chbUnifyItemsValijas.Name = "chbUnifyItemsValijas";
+            chbUnifyItemsValijas.Text = "Unificar ítems del Anexo";
 
 
             // --- BLOQUE 2: INVENTARIO (Columna Derecha) ---
@@ -231,6 +240,13 @@
             txtDueDateAccessories.Name = "txtDueDateAccessories";
             txtDueDateAccessories.Size = new Size(200, 25);
 
+            // Unificar ítems del Anexo
+            chbUnifyItemsAccesories.AutoSize = true;
+            chbUnifyItemsAccesories.Font = new Font("Segoe UI", 10F);
+            chbUnifyItemsAccesories.Location = new Point(40, 482);
+            chbUnifyItemsAccesories.Name = "chbUnifyItemsAccesories";
+            chbUnifyItemsAccesories.Text = "Unificar ítems del Anexo";
+
             // 
             // FrmSettingsAB
             // 
@@ -259,6 +275,8 @@
             Controls.Add(label15); Controls.Add(txtDescriptionAccessories);
             Controls.Add(label14); Controls.Add(txtserialAccessories);
             Controls.Add(label13); Controls.Add(txtDueDateAccessories);
+            Controls.Add(chbUnifyItemsValijas);
+            Controls.Add(chbUnifyItemsAccesories);
 
             Load += FrmSettingsAB_Load;
             ResumeLayout(false);
@@ -299,5 +317,7 @@
         private TextBox txtDescriptionAccessories;
         private TextBox txtQtyAccessories;
         private TextBox txtCodeAccessories;
+        private CheckBox chbUnifyItemsValijas;
+        private CheckBox chbUnifyItemsAccesories;
     }
 }

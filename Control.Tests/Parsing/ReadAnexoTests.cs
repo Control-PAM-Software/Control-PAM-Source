@@ -113,6 +113,22 @@ public class ReadAnexoTests
     }
 
     [Fact]
+    public void ReadAnexo_MovementsBernafon_GroupItemsFalse_KeepsSeparateRows()
+    {
+        string anexo =
+            "ArtCode\tQuantity\n" +
+            "B1\t3\n" +
+            "B1\t2\n";
+
+        var items = Functions.ReadAnexo(anexo, DefaultHeaders(), movementsBernafon: true, groupItems: false);
+
+        Assert.NotNull(items);
+        Assert.Equal(2, items.Count);
+        Assert.Equal(3, items[0].Quantity);
+        Assert.Equal(2, items[1].Quantity);
+    }
+
+    [Fact]
     public void ReadAnexo_BlankLines_Skipped()
     {
         string anexo =

@@ -24,7 +24,7 @@ namespace Control
         protected List<ItemAnexo> items = new List<ItemAnexo>(); // items del anexo
         protected List<ItemAnexo> itemsReceived = new List<ItemAnexo>(); // items de la valija
         protected List<ItemAnexo> itemsEtiquetas = new List<ItemAnexo>(); // acumulador de sesión para el Excel de etiquetas
-        protected dynamic ConfigMarca { get; set; }
+        protected Base_Settings ConfigMarca { get; set; } = new Base_Settings();
 
         /// <summary>
         /// Número de despacho cargado en la parte superior del formulario.
@@ -41,7 +41,11 @@ namespace Control
         protected eProductLine productLine;
         protected string productName = "";
 
-        protected bool groupItems = true;
+        /// <summary>
+        /// Indica si se unifican los ítems del Anexo al importar. Se resuelve en cada uso
+        /// para respetar el valor configurado para la línea correspondiente.
+        /// </summary>
+        protected bool groupItems => ConfigMarca.UnifyItems;
 
         public FrmRegistrationBase()
         {

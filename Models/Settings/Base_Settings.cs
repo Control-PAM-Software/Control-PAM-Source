@@ -13,5 +13,11 @@ namespace Control.Models.Settings
         public string ColumnDescription { get; set; } = "Descripción";
         public string ColumnSerialNumber { get; set; } = "Nro Serie";
         public string ColumnDueDate { get; set; } = "Fecha Vto.";
+
+        /// <summary>
+        /// Unifica los ítems del Anexo que comparten código, serie y vencimiento,
+        /// sumando sus cantidades al importar un Excel.
+        /// </summary>
+        public bool UnifyItems { get; set; } = true;
     }
 }

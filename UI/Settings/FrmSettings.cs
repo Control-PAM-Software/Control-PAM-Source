@@ -106,7 +106,9 @@ namespace Control
                     AppSettings.settings.AccessoriesAB.ColumnUnits != frm.quantityAccesories.Trim() ||
                     AppSettings.settings.AccessoriesAB.ColumnDescription != frm.descriptionAccesories.Trim() ||
                     AppSettings.settings.AccessoriesAB.ColumnSerialNumber != frm.serialAccesories.Trim() ||
-                    AppSettings.settings.AccessoriesAB.ColumnDueDate != frm.dueDateAccesories.Trim();
+                    AppSettings.settings.AccessoriesAB.ColumnDueDate != frm.dueDateAccesories.Trim() ||
+                    AppSettings.settings.ValijasAB.UnifyItems != frm.unifyItemsValijas ||
+                    AppSettings.settings.AccessoriesAB.UnifyItems != frm.unifyItemsAccesories;
 
                 //AppSettings.settings.OpenOrange.ColumnCode.name != frm.codeOpenOrange.Trim() ||
                 //AppSettings.settings.OpenOrange.ColumnUnits.name != frm.qtyOpenOrange.Trim() ||
@@ -370,6 +372,9 @@ namespace Control
                 AppSettings.settings.AccessoriesAB.ColumnDescription = frm.descriptionAccesories.Trim();
                 AppSettings.settings.AccessoriesAB.ColumnSerialNumber = frm.serialAccesories.Trim();
                 AppSettings.settings.AccessoriesAB.ColumnDueDate = frm.dueDateAccesories.Trim();
+
+                AppSettings.settings.ValijasAB.UnifyItems = frm.unifyItemsValijas;
+                AppSettings.settings.AccessoriesAB.UnifyItems = frm.unifyItemsAccesories;
 
                 //AppSettings.settings.OpenOrange.ColumnCode.name = frm.codeOpenOrange.Trim();
                 //AppSettings.settings.OpenOrange.ColumnUnits.name = frm.qtyOpenOrange.Trim();

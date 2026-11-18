@@ -402,13 +402,13 @@ namespace Control.Logic
 
                         ItemAnexo? itemExisting = itemAnexos.FirstOrDefault(a => a.CodItem == itemAnexo.CodItem && a.SerialNumber == itemAnexo.SerialNumber && a.DueDate == itemAnexo.DueDate);
 
-                        if (itemExisting == null)
+                        if (itemExisting != null && groupItems)
                         {
-                            itemAnexos.Add(itemAnexo);
+                            itemExisting.Quantity += itemAnexo.Quantity;
                         }
                         else
                         {
-                            itemExisting.Quantity += itemAnexo.Quantity;
+                            itemAnexos.Add(itemAnexo);
                         }
 
 

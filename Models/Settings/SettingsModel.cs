@@ -12,7 +12,7 @@ namespace Control.Models.Settings
         public string ColorMissingItem { get; set; } = "#FFC0C0";
         public string ArticlePrice { get; set; } = "0.01";
         public bool Test { get; set; } = false;
-        public Base_Settings ValijasAB { get; set; } = new Base_Settings();
+        public ValijasABSettings ValijasAB { get; set; } = new ValijasABSettings();
         public Base_Settings AccessoriesAB { get; set; } = new Base_Settings();
         public Base_Settings InventoryAB { get; set; } = new Base_Settings();
 
@@ -39,6 +39,8 @@ namespace Control.Models.Settings
         {
             if (OpenOrange == null)
                 OpenOrange = new OpenOrange();
+            if (ValijasAB == null)
+                ValijasAB = new ValijasABSettings();
         }
     }
 }

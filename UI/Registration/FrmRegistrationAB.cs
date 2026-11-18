@@ -35,7 +35,6 @@ namespace Control
             this.SPEED = 12;
             this.productLine = eProductLine.AB;
             this.productName = "Valija AB";
-            this.groupItems = false;
         }
 
         private void Form1_Load(object sender, EventArgs e)
