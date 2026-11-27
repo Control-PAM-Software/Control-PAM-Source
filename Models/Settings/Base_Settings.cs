@@ -19,5 +19,11 @@ namespace Control.Models.Settings
         /// sumando sus cantidades al importar un Excel.
         /// </summary>
         public bool UnifyItems { get; set; } = true;
+
+        /// <summary>
+        /// Unifica los ítems de la pestaña Valija / Productos que comparten
+        /// código, serie y vencimiento, sumando sus cantidades.
+        /// </summary>
+        public bool UnifyReceivedItems { get; set; } = true;
     }
 }

@@ -62,7 +62,9 @@
             txtQtyAccessories = new TextBox();
             txtCodeAccessories = new TextBox();
             chbUnifyItemsValijas = new CheckBox();
+            chbUnifyReceivedValijas = new CheckBox();
             chbUnifyItemsAccesories = new CheckBox();
+            chbUnifyReceivedAccesories = new CheckBox();
             SuspendLayout();
 
             // --- ENCABEZADOS DE SECCIÓN ---
@@ -145,6 +147,12 @@
             chbUnifyItemsValijas.Location = new Point(40, 242);
             chbUnifyItemsValijas.Name = "chbUnifyItemsValijas";
             chbUnifyItemsValijas.Text = "Unificar ítems del Anexo";
+
+            chbUnifyReceivedValijas.AutoSize = true;
+            chbUnifyReceivedValijas.Font = new Font("Segoe UI", 10F);
+            chbUnifyReceivedValijas.Location = new Point(240, 242);
+            chbUnifyReceivedValijas.Name = "chbUnifyReceivedValijas";
+            chbUnifyReceivedValijas.Text = "Unificar ítems de la Valija";
 
 
             // --- BLOQUE 2: INVENTARIO (Columna Derecha) ---
@@ -247,6 +255,12 @@
             chbUnifyItemsAccesories.Name = "chbUnifyItemsAccesories";
             chbUnifyItemsAccesories.Text = "Unificar ítems del Anexo";
 
+            chbUnifyReceivedAccesories.AutoSize = true;
+            chbUnifyReceivedAccesories.Font = new Font("Segoe UI", 10F);
+            chbUnifyReceivedAccesories.Location = new Point(40, 506);
+            chbUnifyReceivedAccesories.Name = "chbUnifyReceivedAccesories";
+            chbUnifyReceivedAccesories.Text = "Unificar ítems de Productos";
+
             // 
             // FrmSettingsAB
             // 
@@ -254,7 +268,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
             BackColor = Color.FromArgb(245, 247, 251);
-            ClientSize = new Size(983, 520);
+            ClientSize = new Size(983, 560);
             Padding = new Padding(0, 0, 0, 20);
             Text = "Configuración AB";
 
@@ -276,7 +290,9 @@
             Controls.Add(label14); Controls.Add(txtserialAccessories);
             Controls.Add(label13); Controls.Add(txtDueDateAccessories);
             Controls.Add(chbUnifyItemsValijas);
+            Controls.Add(chbUnifyReceivedValijas);
             Controls.Add(chbUnifyItemsAccesories);
+            Controls.Add(chbUnifyReceivedAccesories);
 
             Load += FrmSettingsAB_Load;
             ResumeLayout(false);
@@ -318,6 +334,8 @@
         private TextBox txtQtyAccessories;
         private TextBox txtCodeAccessories;
         private CheckBox chbUnifyItemsValijas;
+        private CheckBox chbUnifyReceivedValijas;
         private CheckBox chbUnifyItemsAccesories;
+        private CheckBox chbUnifyReceivedAccesories;
     }
 }

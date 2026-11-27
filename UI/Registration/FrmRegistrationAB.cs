@@ -314,7 +314,16 @@ namespace Control
                         newItem.Quantity = cantidad;
                         newItem.DueDate = vencimiento;
 
-                        itemsReceived.Add(newItem);
+                        ItemAnexo? existingItem = itemsReceived.FirstOrDefault(x => x.CodItem == newItem.CodItem && x.SerialNumber == newItem.SerialNumber && x.DueDate == newItem.DueDate);
+
+                        if (existingItem != null && groupReceivedItems)
+                        {
+                            existingItem.Quantity += newItem.Quantity;
+                        }
+                        else
+                        {
+                            itemsReceived.Add(newItem);
+                        }
                     }
                     ReloadDataGridViewReceived();
                     TxtPickCodeReceived.Clear();
@@ -342,8 +351,17 @@ namespace Control
                 if (!string.IsNullOrEmpty(codeNewItem) && !string.IsNullOrEmpty(serialNumNewItem))
                 {
                     ItemAnexo newItem = Functions.GetItemFromInput(codeNewItem, serialNumNewItem, eProductLine.AB);
-                    
-                    itemsReceived.Add(newItem);                    
+
+                    ItemAnexo? existingItem = itemsReceived.FirstOrDefault(x => x.CodItem == newItem.CodItem && x.SerialNumber == newItem.SerialNumber && x.DueDate == newItem.DueDate);
+
+                    if (existingItem != null && groupReceivedItems)
+                    {
+                        existingItem.Quantity += newItem.Quantity;
+                    }
+                    else
+                    {
+                        itemsReceived.Add(newItem);
+                    }
 
                     ReloadDataGridViewReceived();
 

@@ -177,7 +177,7 @@ namespace Control
 
                     ItemAnexo? existingItem = itemsReceived.FirstOrDefault(x => x.CodItem == newItem.CodItem && x.SerialNumber == newItem.SerialNumber && x.DueDate == newItem.DueDate);
 
-                    if (existingItem != null)
+                    if (existingItem != null && groupReceivedItems)
                     {
                         existingItem.Quantity += newItem.Quantity;
                     }

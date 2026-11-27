@@ -31,7 +31,9 @@ namespace Control
         public string serialAccesories => txtserialAccessories.Text;
         public string dueDateAccesories => txtDueDateAccessories.Text;
         public bool unifyItemsValijas => chbUnifyItemsValijas.Checked;
+        public bool unifyReceivedValijas => chbUnifyReceivedValijas.Checked;
         public bool unifyItemsAccesories => chbUnifyItemsAccesories.Checked;
+        public bool unifyReceivedAccesories => chbUnifyReceivedAccesories.Checked;
 
         //public string codeOpenOrange => txtCodeOpenOrange.Text;
         //public string qtyOpenOrange => txtQtyOpenOrange.Text;
@@ -63,6 +65,7 @@ namespace Control
                 txtSerialReceipt.Text = AppSettings.settings.ValijasAB.ColumnSerialNumber.ToString();
                 txtDueDateReceipt.Text = AppSettings.settings.ValijasAB.ColumnDueDate.ToString();
                 chbUnifyItemsValijas.Checked = AppSettings.settings.ValijasAB.UnifyItems;
+                chbUnifyReceivedValijas.Checked = AppSettings.settings.ValijasAB.UnifyReceivedItems;
             }
             catch (Exception ex)
             {
@@ -92,6 +95,7 @@ namespace Control
                 txtserialAccessories.Text = AppSettings.settings.AccessoriesAB.ColumnSerialNumber.ToString();
                 txtDueDateAccessories.Text = AppSettings.settings.AccessoriesAB.ColumnDueDate.ToString();
                 chbUnifyItemsAccesories.Checked = AppSettings.settings.AccessoriesAB.UnifyItems;
+                chbUnifyReceivedAccesories.Checked = AppSettings.settings.AccessoriesAB.UnifyReceivedItems;
             }
             catch (Exception ex)
             {

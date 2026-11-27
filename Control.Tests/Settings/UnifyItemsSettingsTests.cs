@@ -11,9 +11,13 @@ public class UnifyItemsSettingsTests
         var model = new SettingsModel();
 
         Assert.True(model.AccessoriesAB.UnifyItems);
+        Assert.True(model.AccessoriesAB.UnifyReceivedItems);
         Assert.True(model.IngresoAtos.UnifyItems);
+        Assert.True(model.IngresoAtos.UnifyReceivedItems);
         Assert.True(model.IngresoOticom.UnifyItems);
+        Assert.True(model.IngresoOticom.UnifyReceivedItems);
         Assert.False(model.ValijasAB.UnifyItems);
+        Assert.False(model.ValijasAB.UnifyReceivedItems);
     }
 
     [Fact]
@@ -21,12 +25,16 @@ public class UnifyItemsSettingsTests
     {
         var model = new SettingsModel();
         model.AccessoriesAB.UnifyItems = false;
+        model.AccessoriesAB.UnifyReceivedItems = false;
         model.ValijasAB.UnifyItems = true;
+        model.ValijasAB.UnifyReceivedItems = true;
 
         var back = Deserialize(Serialize(model));
 
         Assert.False(back.AccessoriesAB.UnifyItems);
+        Assert.False(back.AccessoriesAB.UnifyReceivedItems);
         Assert.True(back.ValijasAB.UnifyItems);
+        Assert.True(back.ValijasAB.UnifyReceivedItems);
     }
 
     [Fact]
@@ -49,7 +57,9 @@ public class UnifyItemsSettingsTests
         Assert.Equal("Artículo", model.ValijasAB.ColumnCode);
         Assert.Equal("Modelo", model.AccessoriesAB.ColumnCode);
         Assert.False(model.ValijasAB.UnifyItems);
+        Assert.False(model.ValijasAB.UnifyReceivedItems);
         Assert.True(model.AccessoriesAB.UnifyItems);
+        Assert.True(model.AccessoriesAB.UnifyReceivedItems);
     }
 
     private static string Serialize(SettingsModel model)

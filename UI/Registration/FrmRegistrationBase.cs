@@ -47,6 +47,12 @@ namespace Control
         /// </summary>
         protected bool groupItems => ConfigMarca.UnifyItems;
 
+        /// <summary>
+        /// Indica si se unifican los ítems de la pestaña Valija / Productos.
+        /// Independiente de <see cref="groupItems"/>, que aplica solo al Anexo.
+        /// </summary>
+        protected bool groupReceivedItems => ConfigMarca.UnifyReceivedItems;
+
         public FrmRegistrationBase()
         {
             InitializeComponent();
@@ -397,7 +403,7 @@ namespace Control
 
                 ItemAnexo? existingItem = itemsReceived.FirstOrDefault(x => x.CodItem == code && x.SerialNumber == serialNum);
 
-                if (existingItem != null && groupItems)
+                if (existingItem != null && groupReceivedItems)
                 {
                     if (int.TryParse(quantity, out quantityInt))
                     {
@@ -769,7 +775,7 @@ namespace Control
 
             ItemAnexo existingItem = itemsReceived.FirstOrDefault(x => x.CodItem == hasPila.CodItem && x.SerialNumber == hasPila.SerialNumber);
 
-            if (existingItem != null)
+            if (existingItem != null && groupReceivedItems)
             {
                 existingItem.Quantity += 1;
                 ReloadDataGridViewReceived();
@@ -818,7 +824,7 @@ namespace Control
 
             ItemAnexo? existingItem = itemsReceived.FirstOrDefault(x => x.CodItem == itemInput.CodItem && x.SerialNumber == itemInput.SerialNumber && (x.DueDate == itemInput.DueDate || string.Equals(itemInput.DueDate, "")));
 
-            if (existingItem != null)
+            if (existingItem != null && groupReceivedItems)
             {
                 existingItem.Quantity += itemInput.Quantity;
             }
