@@ -499,6 +499,27 @@ namespace Control.Logic
             }
         }
 
+        /// <summary>
+        /// Agrega un ítem al Anexo o suma su cantidad a uno existente con el mismo
+        /// código, serie y vencimiento cuando la unificación está activa.
+        /// </summary>
+        public static void AddOrMergeAnexoItem(List<ItemAnexo> items, ItemAnexo item, bool groupItems)
+        {
+            ItemAnexo? existingItem = items.FirstOrDefault(x =>
+                x.CodItem == item.CodItem &&
+                x.SerialNumber == item.SerialNumber &&
+                x.DueDate == item.DueDate);
+
+            if (existingItem != null && groupItems)
+            {
+                existingItem.Quantity += item.Quantity;
+            }
+            else
+            {
+                items.Add(item);
+            }
+        }
+
         #endregion
 
         #region Exportación de Datos

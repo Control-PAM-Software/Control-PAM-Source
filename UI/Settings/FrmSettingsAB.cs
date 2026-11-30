@@ -32,8 +32,8 @@ namespace Control
         public string dueDateAccesories => txtDueDateAccessories.Text;
         public bool unifyItemsValijas => chbUnifyItemsValijas.Checked;
         public bool unifyReceivedValijas => chbUnifyReceivedValijas.Checked;
+        // Un único checkbox controla la unificación en Accesorios: aplica al Anexo y a Productos.
         public bool unifyItemsAccesories => chbUnifyItemsAccesories.Checked;
-        public bool unifyReceivedAccesories => chbUnifyReceivedAccesories.Checked;
 
         //public string codeOpenOrange => txtCodeOpenOrange.Text;
         //public string qtyOpenOrange => txtQtyOpenOrange.Text;
@@ -95,7 +95,6 @@ namespace Control
                 txtserialAccessories.Text = AppSettings.settings.AccessoriesAB.ColumnSerialNumber.ToString();
                 txtDueDateAccessories.Text = AppSettings.settings.AccessoriesAB.ColumnDueDate.ToString();
                 chbUnifyItemsAccesories.Checked = AppSettings.settings.AccessoriesAB.UnifyItems;
-                chbUnifyReceivedAccesories.Checked = AppSettings.settings.AccessoriesAB.UnifyReceivedItems;
             }
             catch (Exception ex)
             {

@@ -110,7 +110,7 @@ namespace Control
                     AppSettings.settings.ValijasAB.UnifyItems != frm.unifyItemsValijas ||
                     AppSettings.settings.ValijasAB.UnifyReceivedItems != frm.unifyReceivedValijas ||
                     AppSettings.settings.AccessoriesAB.UnifyItems != frm.unifyItemsAccesories ||
-                    AppSettings.settings.AccessoriesAB.UnifyReceivedItems != frm.unifyReceivedAccesories;
+                    AppSettings.settings.AccessoriesAB.UnifyReceivedItems != frm.unifyItemsAccesories;
 
                 //AppSettings.settings.OpenOrange.ColumnCode.name != frm.codeOpenOrange.Trim() ||
                 //AppSettings.settings.OpenOrange.ColumnUnits.name != frm.qtyOpenOrange.Trim() ||
@@ -378,7 +378,7 @@ namespace Control
                 AppSettings.settings.ValijasAB.UnifyItems = frm.unifyItemsValijas;
                 AppSettings.settings.ValijasAB.UnifyReceivedItems = frm.unifyReceivedValijas;
                 AppSettings.settings.AccessoriesAB.UnifyItems = frm.unifyItemsAccesories;
-                AppSettings.settings.AccessoriesAB.UnifyReceivedItems = frm.unifyReceivedAccesories;
+                AppSettings.settings.AccessoriesAB.UnifyReceivedItems = frm.unifyItemsAccesories;
 
                 //AppSettings.settings.OpenOrange.ColumnCode.name = frm.codeOpenOrange.Trim();
                 //AppSettings.settings.OpenOrange.ColumnUnits.name = frm.qtyOpenOrange.Trim();

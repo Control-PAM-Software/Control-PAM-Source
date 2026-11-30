@@ -56,6 +56,7 @@
             label16 = new Label();
             label17 = new Label();
             label18 = new Label();
+            label19 = new Label();
             txtDueDateAccessories = new TextBox();
             txtserialAccessories = new TextBox();
             txtDescriptionAccessories = new TextBox();
@@ -64,7 +65,6 @@
             chbUnifyItemsValijas = new CheckBox();
             chbUnifyReceivedValijas = new CheckBox();
             chbUnifyItemsAccesories = new CheckBox();
-            chbUnifyReceivedAccesories = new CheckBox();
             SuspendLayout();
 
             // --- ENCABEZADOS DE SECCIÓN ---
@@ -248,18 +248,19 @@
             txtDueDateAccessories.Name = "txtDueDateAccessories";
             txtDueDateAccessories.Size = new Size(200, 25);
 
-            // Unificar ítems del Anexo
+            // Unificar ítems del Anexo y de la pestaña Productos
             chbUnifyItemsAccesories.AutoSize = true;
             chbUnifyItemsAccesories.Font = new Font("Segoe UI", 10F);
             chbUnifyItemsAccesories.Location = new Point(40, 482);
             chbUnifyItemsAccesories.Name = "chbUnifyItemsAccesories";
-            chbUnifyItemsAccesories.Text = "Unificar ítems del Anexo";
+            chbUnifyItemsAccesories.Text = "Unificar ítems del Anexo y de Productos";
 
-            chbUnifyReceivedAccesories.AutoSize = true;
-            chbUnifyReceivedAccesories.Font = new Font("Segoe UI", 10F);
-            chbUnifyReceivedAccesories.Location = new Point(40, 506);
-            chbUnifyReceivedAccesories.Name = "chbUnifyReceivedAccesories";
-            chbUnifyReceivedAccesories.Text = "Unificar ítems de Productos";
+            label19.AutoSize = true;
+            label19.Font = new Font("Segoe UI", 9F);
+            label19.ForeColor = Color.FromArgb(100, 100, 120);
+            label19.Location = new Point(56, 506);
+            label19.Name = "label19";
+            label19.Text = "Aplica a ambas pestañas: Anexo y Productos.";
 
             // 
             // FrmSettingsAB
@@ -292,7 +293,7 @@
             Controls.Add(chbUnifyItemsValijas);
             Controls.Add(chbUnifyReceivedValijas);
             Controls.Add(chbUnifyItemsAccesories);
-            Controls.Add(chbUnifyReceivedAccesories);
+            Controls.Add(label19);
 
             Load += FrmSettingsAB_Load;
             ResumeLayout(false);
@@ -328,6 +329,7 @@
         private Label label16;
         private Label label17;
         private Label label18;
+        private Label label19;
         private TextBox txtDueDateAccessories;
         private TextBox txtserialAccessories;
         private TextBox txtDescriptionAccessories;
@@ -336,6 +338,5 @@
         private CheckBox chbUnifyItemsValijas;
         private CheckBox chbUnifyReceivedValijas;
         private CheckBox chbUnifyItemsAccesories;
-        private CheckBox chbUnifyReceivedAccesories;
     }
 }

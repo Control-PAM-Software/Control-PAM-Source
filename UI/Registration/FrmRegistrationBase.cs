@@ -332,29 +332,18 @@ namespace Control
                     items.Clear();
                     break;
                 }
-                int quantityInt = 0;
+                ItemAnexo newItem = new ItemAnexo();
 
-                ItemAnexo? existingItem = items.FirstOrDefault(x => x.CodItem == code && x.SerialNumber == serialNum);
-
-                if (existingItem != null && groupItems)
+                newItem.CodItem = code;
+                newItem.SerialNumber = serialNum;
+                if (decimal.TryParse(quantity, out decimal parsedQuantity))
                 {
-                    existingItem.Quantity += 1;
+                    newItem.Quantity = parsedQuantity;
                 }
-                else
-                {
-                    ItemAnexo newItem = new ItemAnexo();
+                newItem.DueDate = dueDate;
+                newItem.IsAquaKit = Convert.ToBoolean(row.Cells[0].Value);
 
-                    newItem.CodItem = code;
-                    newItem.SerialNumber = serialNum;
-                    if (int.TryParse(quantity, out quantityInt))
-                    {
-                        newItem.Quantity = quantityInt;
-                    }
-                    newItem.DueDate = dueDate;
-                    newItem.IsAquaKit = Convert.ToBoolean(row.Cells[0].Value);
-
-                    items.Add(newItem);
-                }
+                Functions.AddOrMergeAnexoItem(items, newItem, groupItems);
             }
 
             if (items.Count == 0)
