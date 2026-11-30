@@ -8,7 +8,9 @@ using System.Threading.Tasks;
 namespace Control.Models.Responses
 {
     /// <summary>
-    /// Clase pensada para Valijas AB en donde los bilaterales no se unifican en la pestaña Anexo.
+    /// Compara por unidades (no por fila), tolerando distinta granularidad entre el Anexo
+    /// y la pestaña Valija/Productos. La usa Valijas AB y el flujo base de registración
+    /// (Accesorios AB), donde el Anexo puede venir agrupado y los Productos desglazados.
     /// </summary>
     public static class InventoryComparer
     {

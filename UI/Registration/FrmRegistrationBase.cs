@@ -440,18 +440,22 @@ namespace Control
             }
 
             setItemsReceived();
-            if (itemsReceived != null && itemsReceived.Count == 0)
+            if (itemsReceived == null || itemsReceived.Count == 0)
             {
                 return;
             }
 
             compareItems();
 
-            if (items.Count != itemsReceived.Count)
+            // La granularidad de las grillas puede diferir (Anexo agrupado vs. Productos
+            // desglazados), así que se comparan unidades, no cantidad de filas.
+            decimal anexoUnits = items.Sum(x => x.Quantity);
+            decimal receivedUnits = itemsReceived.Sum(x => x.Quantity);
+            if (anexoUnits != receivedUnits)
             {
-                MessageBox.Show($"El anexo y la valija no contienen la misma cantidad de artículos.\n" +
-                                $"Anexo: {items.Count} artículos\n" +
-                                $"Valija: {itemsReceived.Count} artículos", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                MessageBox.Show($"El anexo y la valija no contienen la misma cantidad de unidades.\n" +
+                                $"Anexo: {anexoUnits} unidades\n" +
+                                $"Valija: {receivedUnits} unidades", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
 
@@ -459,7 +463,9 @@ namespace Control
 
         private void compareItems()
         {
-            ComparisonResult compareData = ComparisonResult.CompareItems(items, itemsReceived);
+            // Se reconcilia por unidades: un Anexo agrupado (cantidad > 1) debe matchear
+            // contra filas desglazadas con cantidad 1 sin generar diferencias falsas.
+            ComparisonResult compareData = InventoryComparer.CompareLists(items, itemsReceived);
 
             if (compareData.MismatchedItems.Count == 0 && compareData.ExtraItems.Count == 0 && compareData.MissingItems.Count == 0)
             {
