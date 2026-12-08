@@ -241,6 +241,75 @@ public class GetItemFromInputTests
         Assert.Null(Functions.GetItemFromInputAtos(input));
     }
 
+    [Fact]
+    public void GetItemFromInputAtos_Gs1AlphanumericLotWithDollar_ParsesGs1()
+    {
+        // QR reportado en Atos: lote alfanumérico ("000s252") y separador '$'.
+        // Antes caía al fallback posicional, donde el '$' corría las posiciones.
+        string input = "0107331791009228112606111729061010000s252$2408011";
+
+        var item = Functions.GetItemFromInputAtos(input);
+
+        Assert.NotNull(item);
+        Assert.Equal("8011", item.CodItem);
+        Assert.Equal("000s252", item.SerialNumber);
+        Assert.Equal("10/06/2029", item.DueDate);
+    }
+
+    [Fact]
+    public void GetItemFromInputAtos_Gs1Code7439_Ai21AlphanumericSerial_WithDollar_NoDueDate()
+    {
+        // QR del 7439: serie en el AI (21) alfanumérica (E125348), sin (17),
+        // con separadores '$' agregados por la lectora.
+        string input = "01" + "07331791015830" + "11" + "260128" + "$" + "21" + "E125348" + "$" + "240" + "7439";
+
+        var item = Functions.GetItemFromInputAtos(input);
+
+        Assert.NotNull(item);
+        Assert.Equal("7439", item.CodItem);
+        Assert.Equal("E125348", item.SerialNumber);
+        Assert.Equal("", item.DueDate);
+    }
+
+    [Fact]
+    public void GetItemFromInputAtos_Gs1Code7439_Ai21AlphanumericSerial_NoSeparators_NoDueDate()
+    {
+        string input = "01" + "07331791015830" + "11" + "260128" + "21" + "E125348" + "240" + "7439";
+
+        var item = Functions.GetItemFromInputAtos(input);
+
+        Assert.NotNull(item);
+        Assert.Equal("7439", item.CodItem);
+        Assert.Equal("E125348", item.SerialNumber);
+        Assert.Equal("", item.DueDate);
+    }
+
+    [Fact]
+    public void GetItemFromInputAtos_Gs1Code7439_Ai10NumericSerial_StillWorks()
+    {
+        string input = "01" + "07331791005001" + "11" + "250901" + "10" + "2509072" + "240" + "7439";
+
+        var item = Functions.GetItemFromInputAtos(input);
+
+        Assert.NotNull(item);
+        Assert.Equal("7439", item.CodItem);
+        Assert.Equal("2509072", item.SerialNumber);
+        Assert.Equal("", item.DueDate);
+    }
+
+    [Theory]
+    [InlineData("01$07331791015830$11$260128$21$E125348$240$7439")] // separador en cada AI
+    [InlineData("\u001D01\u001D07331791015830\u001D11\u001D260128\u001D21\u001DE125348\u001D240\u001D7439")] // FNC1
+    public void GetItemFromInputAtos_Gs1Code7439_Ai21_VariedSeparators(string input)
+    {
+        var item = Functions.GetItemFromInputAtos(input);
+
+        Assert.NotNull(item);
+        Assert.Equal("7439", item.CodItem);
+        Assert.Equal("E125348", item.SerialNumber);
+        Assert.Equal("", item.DueDate);
+    }
+
     [Theory]
     [InlineData("01123456789012342406543211727010110ABC123305")]
     public void GetItemFromInputInomed_ParsesGs1(string input)
@@ -340,6 +409,22 @@ public class GetItemFromInputTests
         string input = "00000030010100SN123450009999";
 
         Assert.Equal("01/01/2030", Functions.GetDueDate(input));
+    }
+
+    [Fact]
+    public void GetDueDate_InvalidDate_ReturnsEmptyWithoutThrowing()
+    {
+        // Segmento de fecha inválido ("009999"): no debe lanzar FormatException.
+        string input = "00000099999900SN123450009999";
+
+        Assert.Equal("", Functions.GetDueDate(input));
+    }
+
+    [Fact]
+    public void GetDueDate_TooShort_ReturnsEmptyWithoutThrowing()
+    {
+        Assert.Equal("", Functions.GetDueDate("abc"));
+        Assert.Equal("", Functions.GetDueDate(""));
     }
 
     [Fact]
